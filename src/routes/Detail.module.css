@@ -1,23 +1,26 @@
-/* Detail.module.css */
+.loading {
+    text-align: center;
+    padding: 100px;
+    font-size: 1.1rem;
+    color: #999;
+}
+
 .container {
+    width: 100%;
     max-width: 800px;
     margin: 0 auto;
     padding: 60px 20px;
-    font-family: 'Pretendard', sans-serif;
 }
 
 .backLink {
-    display: inline-flex;
-    align-items: center;
     text-decoration: none;
     color: #666;
     font-size: 14px;
-    font-weight: 500;
     margin-bottom: 32px;
     padding: 8px 12px;
     border-radius: 6px;
     background-color: #f1f3f5;
-    transition: all 0.2s ease;
+    border: 1px solid #666;
 }
 
 .backLink:hover {
@@ -33,14 +36,11 @@
 .title {
     font-size: 2.5rem;
     font-weight: 800;
-    line-height: 1.3;
     color: #111;
     margin-bottom: 24px;
-    word-break: keep-all;
 }
 
 .meta {
-    font-size: 14px;
     color: #888;
     margin-bottom: 40px;
 }
@@ -48,13 +48,5 @@
 .body {
     font-size: 1.15rem;
     line-height: 1.8;
-    color: #333;
-    white-space: pre-wrap; /* 줄바꿈 유지 */
-}
-
-.loading, .notFound {
-    text-align: center;
-    padding: 100px;
-    font-size: 1.1rem;
-    color: #999;
+    white-space: pre-wrap;   /* 줄바꿈 기호인 \n을 받아서 줄바꿈 처리를 해주겠다 */
 }

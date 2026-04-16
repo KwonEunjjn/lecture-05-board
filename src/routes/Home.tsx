@@ -1,23 +1,25 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import styles from "./Home.module.css";
-
-export interface Post {
-    userId: number;
-    id: number;
-    title: string;
-    body: string;
-}
+import type { PostType } from "./Detail.tsx";
 
 function Home() {
-    const [posts, setPosts] = useState<Post[]>([]);
+    // 초기값이 이미  true로 들어가기 때문에, 타입스크립트 엔진이  loading에 대해 boolean 으로 고정시킴
+    // loading이라는 state는 useState 메소드를 통해 만들어지는 것이기 때문에,
+    // useState<만들어지는 대상의 타입>(초기화) 으로 타입 지정을 해줄 수 있음
     const [loading, setLoading] = useState<boolean>(true);
 
+    // 초기값을 [] 해줘서, posts가 [], 배열이 되는건 아는데
+    // 그 배열 안에 어떠한 타입의 요소가 들어올지 타입스크립트는 모름 => never[] 타입으로 강제됨
+    // naver[]  => 배열은 배열인데, 안에 결코 요소가 들어갈 수 없는 상태
+
+    // 앞으로 어떠한 요소가 들어가는 배열이 될지르르 지정해줘야 함
+    const [posts, setPosts] = useState<PostType[]>([]);
     useEffect(() => {
         fetch("https://jsonplaceholder.typicode.com/posts")
             .then(res => res.json())
-            .then((data: Post[]) => {
-                setPosts(data);
+            .then((json: PostType[]) => {
+                setPosts(json);
                 setLoading(false);
             })
             .catch(err => {
@@ -42,15 +44,15 @@ function Home() {
                     </tr>
                 </thead>
                 <tbody>
-                    {posts.map(post => (
-                        <tr key={post.id} className={styles.tableRow}>
-                            <td className={styles.idCell}>{post.id}</td>
+                    {posts.map((value, index) => (
+                        <tr key={index} className={styles. tableRow}>
+                            <td className={styles.idCell}>{value.id}</td>
                             <td className={styles.titleCell}>
-                                <Link to={`/detail/${post.id}`} className={styles.link}>
-                                    {post.title}
+                                <Link to={`/${value.id}`} className={styles.link}>
+                                    {value.title}
                                 </Link>
                             </td>
-                            <td style={{ textAlign: "center", color: "#666" }}>{post.userId}</td>
+                            <td style={{ textAlign: "center", color: "#666" }}>{value.userId}</td>
                         </tr>
                     ))}
                 </tbody>
